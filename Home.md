@@ -17,7 +17,7 @@ Tagline:
 
 ## Current Status
 
-Documentation has been pivoted from the previous Agent Float concept to Upgrade Siren. Code remains blocked until Daniel locks this as the build scope.
+Project documentation is aligned around Upgrade Siren. Code remains blocked until Daniel locks the build scope and the backlog is generated.
 
 ## Core Idea
 

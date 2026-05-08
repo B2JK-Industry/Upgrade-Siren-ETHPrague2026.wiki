@@ -10,6 +10,14 @@
 | False safety claims | High | Say verified is necessary, not sufficient |
 | Demo too synthetic | Medium | Deploy real fixtures and verify them |
 | Umia distracts | Medium | Keep Umia optional |
+| Mentor answers arrive too late | High | Front-load Sourcify and ENS mentor sweeps |
+| Booth Wi-Fi fails | High | Prepare hotspot, cache, local fallback, and recorded demo |
+| RPC rate limits | High | Use Alchemy RPC, retries, and cached fixtures |
+| Sourcify outage or rate limits | High | Cache fixture responses and label cache state honestly |
+| ENS registration delay | Medium | Register chosen parent early; use alternate if needed |
+| Vercel env/config failure | Medium | Add env checklist, health endpoint, and preview smoke test |
+| Shared schema race | Medium | Make Siren Report schema a P0 cross-stream item |
+| Reviewer bottleneck | Medium | Daniel spot-checks high-risk PRs and can override |
 
 ## Kill Conditions
 
@@ -19,6 +27,8 @@
 - No dangerous demo case.
 - Verdict is only AI text.
 - Pitch says generic scanner or AI auditor.
+- Booth demo requires live services but has no fallback.
+- Vercel production deploy lacks required environment variables.
 
 ## Strong Signals
 

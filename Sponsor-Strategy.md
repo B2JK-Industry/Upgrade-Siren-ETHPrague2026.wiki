@@ -19,14 +19,16 @@ Judge line:
 ENS is the contract identity and version map:
 
 - named proxy
-- expected implementation
-- report pointer
+- stable proxy and owner records
+- atomic upgrade manifest
+- report pointer and report hash
+- ENSIP-26 context and web endpoint records
 - schema pointer
 - live resolution
 
 Judge line:
 
-> ENS becomes a readable upgrade map for protocols, not just a wallet-name lookup.
+> ENS becomes a readable upgrade map and report discovery layer for protocols, not just a wallet-name lookup.
 
 ## Organizer: Future Society
 

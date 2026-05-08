@@ -18,6 +18,8 @@
 | Vercel env/config failure | Medium | Add env checklist, health endpoint, and preview smoke test |
 | Shared schema race | Medium | Make Siren Report schema a P0 cross-stream item |
 | Reviewer bottleneck | Medium | Daniel spot-checks high-risk PRs and can override |
+| Unsigned report spoofing | High | Verify EIP-712 report signature against `siren:owner`; hash alone is not authority |
+| Multi-record ENS desync | Medium | Use one atomic `siren:upgrade_manifest` record instead of separate mutable implementation/report records |
 
 ## Kill Conditions
 
@@ -26,6 +28,7 @@
 - No chain read.
 - No dangerous demo case.
 - Verdict is only AI text.
+- Production report is unsigned or signature-invalid.
 - Pitch says generic scanner or AI auditor.
 - Booth demo requires live services but has no fallback.
 - Vercel production deploy lacks required environment variables.
@@ -34,5 +37,6 @@
 
 - Sourcify mentor sees the data used deeply.
 - ENS mentor sees creative contract-map usage.
+- ENS mentor sees stable records, ENSIP-26 reuse, and atomic manifest design.
 - Non-technical judge understands the red verdict immediately.
 - Technical judge can inspect the evidence links.

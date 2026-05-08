@@ -17,11 +17,12 @@ Upgrade Siren makes that change visible.
 ## Product Loop
 
 1. Resolve ENS name.
-2. Read proxy and implementation data.
+2. Read stable ENS records and the atomic upgrade manifest.
 3. Fetch Sourcify verification evidence.
 4. Compare old and new implementations.
-5. Produce `SAFE`, `REVIEW`, or `SIREN`.
-6. Generate a public report and governance-ready comment.
+5. Verify the Siren Report hash and EIP-712 signature against `siren:owner`.
+6. Produce `SAFE`, `REVIEW`, or `SIREN`.
+7. Generate a public report and governance-ready comment.
 
 ## Non-Goals
 

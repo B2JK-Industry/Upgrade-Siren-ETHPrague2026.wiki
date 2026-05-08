@@ -23,11 +23,12 @@ Free:
 - basic verdict
 - report link
 - governance comment
+- signature status
 
 Paid:
 
 - watchlists
-- signed reports
+- operator report-signing workflow
 - API
 - wallet/explorer integrations
 - venture due-diligence monitoring

@@ -12,7 +12,7 @@ Output:
 
 ```text
 SIREN
-Current implementation is unverified on Sourcify and does not match ENS expected implementation.
+Current implementation is unverified on Sourcify and does not match the ENS upgrade manifest.
 ```
 
 Line:
@@ -22,12 +22,13 @@ Line:
 ## Demo Beats
 
 1. Enter ENS name.
-2. Show live ENS records.
+2. Show live ENS records: stable records, ENSIP-26 records, and `siren:upgrade_manifest`.
 3. Show proxy implementation slot.
 4. Show Sourcify verification for old and new implementations.
-5. Show ABI/storage diff.
-6. Show verdict.
-7. Copy governance comment.
+5. Show report hash match and EIP-712 signature status.
+6. Show ABI/storage diff.
+7. Show verdict.
+8. Copy governance comment.
 
 ## Required Scenarios
 

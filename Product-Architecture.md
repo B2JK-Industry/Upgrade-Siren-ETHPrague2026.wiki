@@ -5,7 +5,7 @@
 ```text
 ENS name
   -> live records
-  -> proxy address and expected implementation
+  -> stable proxy/owner records + atomic upgrade manifest
   -> chain reads
   -> Sourcify evidence
   -> deterministic diff
@@ -19,11 +19,21 @@ ENS stores stable public pointers:
 
 - chain ID
 - proxy address
-- expected current implementation
+- owner address authorized to sign reports
+- schema pointer
+- ENSIP-26 context
+- ENSIP-26 web endpoint
+
+Upgrade-specific data lives in one atomic record:
+
+- `siren:upgrade_manifest`
 - previous implementation
+- current implementation
 - report URI
 - report hash
-- schema pointer
+- version
+- effective timestamp
+- previous manifest hash
 
 ENS should not store secrets or fast-changing private state.
 
@@ -43,7 +53,8 @@ Sourcify provides:
 | Condition | Verdict |
 |---|---|
 | New implementation unverified | `SIREN` |
-| ENS current implementation mismatches proxy slot | `SIREN` |
+| ENS manifest current implementation mismatches proxy slot | `SIREN` |
+| Production report is unsigned or signature-invalid | `SIREN` |
 | Storage layout incompatible | `SIREN` |
 | Risky selector added | `REVIEW` or `SIREN` |
 | Missing evidence | `REVIEW` unless a `SIREN` rule triggers |
@@ -61,8 +72,9 @@ The report is JSON-first, then rendered into UI. It includes:
 - findings
 - Sourcify links
 - ENS resolution status
+- report hash verification status
+- EIP-712 signature status against `siren:owner`
 - recommended action
-- optional signature
 
 ## Siren Agent
 

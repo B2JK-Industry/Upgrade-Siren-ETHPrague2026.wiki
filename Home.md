@@ -21,7 +21,7 @@ Project documentation is aligned around Upgrade Siren. Code remains blocked unti
 
 ## Core Idea
 
-When an upgradeable contract changes implementation, Upgrade Siren resolves the protocol's ENS contract map, reads the live proxy state, checks Sourcify evidence, verifies the signed report authority, and returns a public verdict:
+When an upgradeable contract changes implementation, Upgrade Siren resolves the protocol's ENS contract map, reads the live proxy state, checks Sourcify evidence, verifies signed report authority when available, and returns a public verdict. If a protocol has not published Upgrade Siren records yet, public-read fallback still produces a lower-confidence warning.
 
 - `SAFE`
 - `REVIEW`

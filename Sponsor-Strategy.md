@@ -14,15 +14,22 @@ Judge line:
 
 > Upgrade Siren turns Sourcify data into a public upgrade-risk alarm.
 
+Adoption flywheel:
+
+- protocols want higher-confidence verdicts
+- Upgrade Siren rewards Sourcify-verified implementations
+- unverified upgrades become public `SIREN`
+- voters and wallets ask teams to verify source on Sourcify
+
 ## Secondary: ENS Most Creative Use
 
 ENS is the contract identity and version map:
 
 - named proxy
 - stable proxy and owner records
-- atomic upgrade manifest
+- atomic `upgrade-siren:upgrade_manifest`
 - report pointer and report hash
-- ENSIP-26 context and web endpoint records
+- optional ENSIP-26 context and web endpoint records
 - schema pointer
 - live resolution
 

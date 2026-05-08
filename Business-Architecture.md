@@ -20,6 +20,7 @@ Upgrade Siren is contract-risk intelligence for upgradeable Ethereum systems.
 Free:
 
 - public lookup
+- public-read fallback for existing protocols
 - basic verdict
 - report link
 - governance comment
@@ -40,6 +41,6 @@ If used with Umia, Siren Agent becomes a due-diligence layer:
 1. Check venture contracts before funding.
 2. Warn if contracts are unverified or upgradeable by a weak admin.
 3. Monitor post-launch implementation changes.
-4. Produce signed reports for investor confidence.
+4. Produce signed reports for investor confidence where Upgrade Siren records exist.
 
 This complements Umia. It does not replace Umia's funding or venture mechanics.

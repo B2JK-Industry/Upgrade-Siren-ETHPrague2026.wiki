@@ -1,109 +1,124 @@
 # Risk Register
 
-Risks are tracked across both modes. High-severity risks listed first; medium and low below.
+This register covers the final Agent Bench product and the supporting Contract Risk surface.
 
-## High Risks
+## Highest Risks
 
-| Risk | Mode | Severity | Response |
-|---|---|---:|---|
-| Looks like a generic scanner | both | High | Pitch is upgrade-specific (`/r/[name]`) and benchmark-specific (`/b/[name]`); both routes are ENS-anchored, both verdicts are deterministic, neither uses LLM-generated reasoning |
-| ENS treated as decorative | both | High | Signed-manifest mode requires live ENS records; public-read fallback is visibly lower confidence; `agent-bench:bench_manifest` is the entry point for Bench, not optional metadata |
-| Sourcify shallow integration | both | High | Sourcify data drives verdict logic, score logic, storage-layout hygiene aggregator, similarity-submit flow, cross-chain auto-discovery |
-| False safety claims | both | High | UI states verified is necessary, not sufficient; honest-claims disclaimer in score banner is structural, not a footnote; mock paths labeled `mock: true` |
-| Demo too synthetic | both | High | Single-Contract demo includes one live public-read scenario; Bench demo uses real existing ENS names chosen on-site |
-| Adoption gap | both | High | Public-read fallback works before any subject or protocol publishes records |
-| Undefined absent-record behavior | both | High | Single-Contract: missing manifest → public-read; missing owner in signed path → `SIREN`. Bench: missing manifest → public-read with tier ceiling A |
-| Mentor answers arrive too late | both | High | Sourcify and ENS mentor sweeps front-loaded |
-| Booth Wi-Fi fails | both | High | Hotspot, cached demo subjects, recorded fallback with clear `recorded: true` overlay |
-| RPC rate limits | both | High | Alchemy RPC, retries, cached fixtures |
-| Sourcify outage or rate limits | both | High | Cached responses with TTL; in extreme failure, demo runs against cached snapshot with `cacheState: stale` label |
-| GitHub rate limits | Bench | High | PAT-backed authenticated requests (5000/hr); aggressive 1-hour cache for repo metadata, 15min for runs and issues; demo subjects pre-warmed |
-| Storage-layout aggregator complexity | both | High | Time-boxed; if not closed by 10:00 Day 2, fallback to current-vs-previous single-pair diff |
-| Unsigned report spoofing | Single-Contract | High | EIP-712 signature recovery against `upgrade-siren:owner`; hash alone is not authority |
-| Multi-record ENS desync | both | Medium-High | Atomic manifest pattern in both namespaces (`upgrade-siren:upgrade_manifest` and `agent-bench:bench_manifest`) |
+| Risk | Severity | Why it matters | Response |
+|---|---:|---|---|
+| Score looks like vibes | High | A black-box score kills trust instantly | Every score row shows raw value, normalized value, weight, trust multiplier, contribution, and evidence |
+| Demo shows only one agent | High | One report does not prove comparative value | Final demo must show three agents side by side |
+| Claims are trusted too much | High | Claim-heavy agents can game the product | Trust multipliers discount unverified claims |
+| GitHub identity is unverified | High | Anyone can point to any repo | GitHub source is discounted unless cross-signed or otherwise verified |
+| Sourcify integration is shallow | High | Sponsor and technical judges will see through it | Sourcify affects verified-code score, storage hygiene, ABI risk, and contract drilldown |
+| ENS is decorative | High | ENS track fit fails | ENS is the identity entry point and manifest registry |
+| Report page too dense | High | Judges will not understand the wow moment | Above-fold score first, details in drawers, breakdown table after source grid |
+| Three-agent scores do not differ meaningfully | High | Demo loses the proof-vs-promises story | Demo fixtures must be shaped around Atlas/Nova/Mirage archetypes |
+| Mock data is hidden | High | Credibility failure | Any mock path must show persistent `mock: true` |
+| Product overclaims intent prediction | High | Legal and trust risk | Copy says verifiability and evidence quality, not intent or future returns |
 
-## Medium Risks
+## Scoring Risks
 
-| Risk | Mode | Severity | Response |
-|---|---|---:|---|
-| Score gameability raised by judges | Bench | Medium | Trust-discount mechanic is the answer. Anti-gaming heuristics documented in `Product-Architecture` and `Score-Formula`. Weights favor verified signals |
-| Brand confusion between `/r/[name]` and `/b/[name]` | both | Medium | Single front door at `/` with mode detection from records; identical brand tokens; sub-tagline `No data, no score.` used only on `/b/[name]` |
-| Sponsor judges read this as two products | both | Medium | Pitch frames it as "two front doors, one engine"; demo emphasizes shared verdict pipeline reused inside Sourcify drawer |
-| Real-ENS demo subject scores poorly | Bench | Medium | Daniel chooses on-site subject from candidate list with known fair scores |
-| Provisional relevance weights ship without final review | Bench | Medium | Constants live in one file; clearly flagged for last-minute swap before submission |
-| `agent-bench` schema clashes with future ENS standard | Bench | Low-Medium | Schema versioned `agent-bench-manifest@1`; one-line bump path |
-| Naming collision on "Bench" sub-brand | both | Medium | Collision check completed Day 1; fallback names ranked: Profile, Score, Stand |
-| ENS subgraph rate limit | Bench | Medium | Project-owned Graph Network API key; web3.bio fallback for `addr()` |
-| Compiler version drift breaks raw-type-string comparison | both | Medium | Storage diff compares by `label + offset + size`, not raw type string |
-| Vercel env/config failure | both | Medium | Env checklist, health endpoint, preview smoke test |
-| Shared schema race | both | Medium | Siren Report and Bench Report schemas are P0 cross-stream items |
-| Reviewer bottleneck | both | Medium | Daniel spot-checks high-risk PRs; can override |
-| Umia distracts from Sourcify/ENS clarity | both | Medium | Umia is optional; pitched only after mentor validation |
+| Risk | Severity | Response |
+|---|---:|---|
+| S tier becomes impossible under confidence caps | Medium | Explain S requires high confidence; adjust demo target to A/B/C if needed |
+| Relevance weights feel arbitrary | Medium | Show selected context and make weights visible |
+| Seniority favors old but irrelevant agents | Medium | Separate seniority from relevance |
+| Recent activity can be spammed | Medium | Combine activity with source diversity and identity binding |
+| GitHub metrics reward noisy repos | Medium | Use CI/tests/releases/security hygiene, not only commit count |
+| On-chain activity rewards bot spam | Medium | Use continuity, deployment linkage, unique interactors, and portfolio match |
+| ENS subname count can be gamed | Low | Low weight; treat as identity maturity only |
+| Self-asserted claims inflate relevance | High | Apply `0.35` trust multiplier or zero when evidence missing |
 
-## Low Risks
+## Data Source Risks
 
-| Risk | Mode | Severity | Response |
-|---|---|---:|---|
-| Diamond proxies in real demo subject | both | Low | Tile shows `kind: diamond, hygiene unsupported`; documented limit |
-| Cross-sign verification ships post-hackathon | Bench | Low | Schema reserves `github.verificationGist` field; flipping the trust factor is one-line code |
-| Bench formula needs ERC-8004 alignment later | Bench | Low | Output schema designed to be compatible; alignment tracked as post-hackathon work |
-| ENS registration delay | both | Low | Demo parents already registered (`upgrade-siren-demo.eth`, `upgradesiren.eth`) |
-| Namespace collision | both | Low | Project-specific `upgrade-siren:*` and `agent-bench:*` records, not broad `siren:*` or `bench:*` |
+| Risk | Severity | Response |
+|---|---:|---|
+| Sourcify API unavailable | High | Use stale cache with visible label; degrade source, not full page |
+| GitHub rate limit | High | Authenticated requests, cache, graceful degradation |
+| RPC rate limit | High | Retry/failover, cache, degraded on-chain card |
+| ENS records malformed | Medium | Show raw record and parse error |
+| Agent has no manifest | Medium | Public-read mode with lower confidence |
+| Source freshness unclear | Medium | Every source card shows freshness |
+| Portfolio address does not match evidence | High | Lower confidence and show mismatch |
+| Claim evidence URL dies | Medium | Mark claim stale or missing |
+
+## UX Risks
+
+| Risk | Severity | Response |
+|---|---:|---|
+| First screen has too much text | High | Score banner, axes, confidence, source coverage only |
+| Breakdown table overwhelms non-technical users | Medium | Put table below source grid; use drawers for details |
+| Technical users cannot verify numbers | High | Every number links to evidence or raw row |
+| Mobile comparison view breaks | Medium | Stack cards; keep axes visible |
+| Color-only status is inaccessible | Medium | Text labels and icons for every status |
+| Loading feels slow | Medium | Progressive source cards; show partial data as it arrives |
+| Error states look like failure | Medium | Source-specific degraded states |
+
+## Business Risks
+
+| Risk | Severity | Response |
+|---|---:|---|
+| Umia sees it as outside their product | High | Frame as pre-screening and due diligence, not a competing platform |
+| Product looks like audit replacement | High | Copy says evidence report and manual review aid |
+| Product looks like generic reputation | Medium | Agentic venture due-diligence framing; portfolio-specific evidence |
+| Agents dislike low scores | Medium | Show improvement path and public formula |
+| Platforms want private data | Low | Public product first; private notes only in paid reviewer dashboard |
+| Score creates liability | Medium | No investment advice; no intent prediction; open formula |
+
+## Demo Risks
+
+| Risk | Severity | Response |
+|---|---:|---|
+| Atlas/Nova/Mirage fixtures not ready | High | Build comparison fixtures before polish |
+| Contract Risk drilldown not stable | Medium | Use cached known scenarios with labels |
+| Live APIs slow down demo | Medium | Prewarm cache; show progressive loading |
+| Judge asks "why not just use GitHub stars?" | Medium | Show trust discount, Sourcify, on-chain, ENS, portfolio claims |
+| Judge asks "can agents game this?" | High | Show discounted claims and improvement path |
+| Judge asks "what does Umia buy?" | High | Show reviewer routing table |
 
 ## Kill Conditions
 
-Do not submit if any of the following are true:
+Do not present the final Agent Bench demo if any of these are true:
 
-### Single-Contract Mode
+- Only one agent report works.
+- There is no three-agent comparison.
+- The score has no visible breakdown.
+- Trust discount is not visible.
+- Sourcify evidence does not affect the score.
+- ENS is not the subject entry point.
+- GitHub claims are fully trusted without verification.
+- The page hides source failures.
+- Mock data is not visibly labeled.
+- The pitch says the product predicts honesty, future returns, or intent.
 
-- Signed manifest mode has no live ENS resolution.
-- No live Sourcify fetch.
-- No chain read.
-- No dangerous demo case.
-- Verdict is only AI text.
-- Production report is unsigned or signature-invalid.
-- No live public-read protocol scenario.
+## Healthy Signals
 
-### Bench Mode
+The product is in good shape when:
 
-- `/b/[name]` does not render a real ENS in under 5 seconds (cached).
-- Score is computed by an LLM (must be deterministic formula).
-- Bench profile renders without any per-source live fetch (sources must be live, not mocked, except in Playwright runs explicitly tagged).
-- Trust-discount factor is hidden or absent from the breakdown panel.
-- Public-read fallback returns `S` tier (ceiling must be `A`).
+- Mirage looks weaker for explicit evidence reasons.
+- Atlas looks stronger because verified sources contribute more.
+- Nova is clearly promising but not over-scored.
+- A reviewer can explain the score after one minute.
+- A technical mentor can audit the formula after five minutes.
+- Sourcify and ENS each have a real product role.
+- Umia fit is obvious from the reviewer workflow.
+- Every score component can be traced to a source.
 
-### Both modes
+## Risk Philosophy
 
-- Pitch says generic scanner or AI auditor.
-- Booth demo requires live services but has no recorded fallback.
-- Vercel production deploy lacks required environment variables.
-- README or wiki claims a feature that is not present in the shipped code.
+The product should be honest when it does not know.
 
-## Strong Signals
+Correct behavior:
 
-The following signals indicate the submission is healthy:
+```text
+We could not verify this claim, so it contributes less.
+```
 
-- Sourcify mentor sees the data used deeply (verdict + score + similarity + history).
-- ENS mentor sees universal subject registry shape (subnames + atomic manifest + AI Agents track fit).
-- Future Society judge understands the verdict and the score immediately, without slides.
-- Technical judges can inspect every component contribution in the breakdown drawer.
-- Live public-read scenario produces a reasonable verdict for an actually existing protocol.
-- Bench score climbs visibly when bytecode-similarity submit auto-verifies an unverified contract.
-- Storage-layout collision scenario surfaces a concrete red row in the upgrade history timeline.
+Incorrect behavior:
 
-## Operational Risks (post-hackathon)
+```text
+We could not verify this claim, but the agent looks good anyway.
+```
 
-| Risk | Severity | Response |
-|---|---|---|
-| GitHub PAT compromise | Medium | Read-only token; rotate on signal; never committed to repo |
-| Upstash Redis cache poisoning | Low | Cache values are derived from public APIs; worst case is a fresh fetch on TTL expiry |
-| Sourcify deprecates an endpoint | Medium | Pinned API version; fallback path documented |
-| ENS subgraph deprecation by Graph Network | Medium | Project-owned API key; fallback to direct RPC + ENSjs |
-| Subject sues over a low score | Low | Disclaimer is structural; formula is open source; subject can publish more evidence to lift score |
-| ERC-8004 standardizes incompatibly | Low | Schema is versioned; alignment is one-pass migration |
-
-## Mitigation Index
-
-- All P0 acceptance gates (`docs/06-acceptance-gates.md`, GATE-1..GATE-34) must pass before submission.
-- All `mock: true` paths must be visible in CI output.
-- Final Devfolio submission references this Risk Register and the Acceptance Gates explicitly.
+The product wins by refusing fake confidence.

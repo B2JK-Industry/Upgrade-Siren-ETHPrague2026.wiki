@@ -1,139 +1,280 @@
 # Sponsor Strategy
 
-## Primary: Sourcify Bounty
+## Strategic Frame
 
-Sourcify is the **only `verified` (non-discounted) seniority source** in Bench Mode and the core evidence layer in Single-Contract Mode. Without Sourcify the product physically does not exist.
+Upgrade Siren Bench is strongest when pitched as a proof layer for agentic ventures.
 
-### What the demo shows
+The product can target:
 
-| Surface | Sourcify usage |
-|---|---|
-| Single-Contract verdict | Verification status, ABI, storage layout, compiler metadata, source links per implementation |
-| Single-Contract diff | ABI risky-selector diff, storage-layout compatibility diff, recompiled-vs-onchain bytecode sanity check |
-| Bench Sourcify drawer | Per-contract verdict (reuses Single-Contract component) for every contract in the subject's portfolio |
-| Bench Sourcify hygiene | Storage-layout history aggregator across all implementations of every proxy in the portfolio |
-| Bench Sourcify-similarity | `POST /v2/verify/similarity/{chainId}/{address}` for unverified contracts; auto-verify lifts the score live during the demo |
-| Bench cross-chain | `GET /v2/contract/all-chains/{address}` discovers same contract on additional chains |
-| Bench seniority | `compileSuccess` (the single highest-weighted verified component) |
-| Bench relevance | `sourcifyRecency` (highest-weighted relevance component) |
+1. **Umia** — agentic venture due diligence.
+2. **Sourcify** — verified-code evidence and contract-risk drilldowns.
+3. **ENS** — agent identity, discovery, and manifest registry.
+4. **ETHPrague Future Society** — public-good transparency and anti-slop infrastructure.
 
-### Field depth
+The final submission should still respect the hard cap of two sponsor tracks plus one organizer track. This page explains the full fit so the team can decide the final submission set.
 
-The product consumes the full P0 field surface of `GET /v2/contract/{chainId}/{address}?fields=all`:
+## Primary Commercial Story: Umia
 
-| Tier | Fields |
-|---|---|
-| P0 | `match`, `creationMatch`, `runtimeMatch`, `abi`, `signatures.function`, `signatures.event`, `storageLayout`, full `compilation`, `metadata.sources[].license`, `sources` |
-| P1 | `proxyResolution.isProxy/proxyType/implementations`, `creationBytecode`/`runtimeBytecode` recompiled-vs-onchain check, `userdoc`, `devdoc` |
-| P2 | `cborAuxdata`, `transformations`, `stdJsonInput`, `stdJsonOutput` |
+### Why Umia Should Care
 
-### Sponsor-native test
+Umia wants high-quality agentic ventures. The problem is that agent quality is hard to verify.
 
-> *If we replace Sourcify with any alternative (custom verification, third-party explorer, Etherscan source view), does the product still function in the same shape?*
+Upgrade Siren Bench gives Umia a reviewer surface:
 
-**No.**
+- ingest agent ENS name,
+- read portfolio evidence,
+- compute seniority,
+- compute relevance,
+- compute confidence,
+- expose all evidence,
+- route agent to fast-track, emerging, evidence-needed, or reject.
 
-- Storage-layout history aggregator requires Sourcify's per-implementation storage layout records.
-- Bytecode similarity submit is a Sourcify-specific endpoint.
-- The "verified" trust label that lifts seniority above the 0.70 cap is sourced exclusively from Sourcify match levels.
-- Cross-chain auto-discovery uses `/v2/contract/all-chains/{address}`.
+This is directly useful for a launch platform.
 
-Sourcify is core, not decoration.
+### Umia Demo Segment
 
-### Judge line
+The Umia-specific segment shows:
 
-> Upgrade Siren turns Sourcify data into both a per-upgrade verdict and a per-subject benchmark, and writes back into the dataset by submitting unverified contracts to similarity verification.
+```text
+Three agents apply.
+All make strong claims.
+Upgrade Siren Bench scores them differently because evidence quality differs.
+Reviewer opens the detailed report and sees why.
+```
 
-### Adoption flywheel
+Output:
 
-- Protocols want higher-confidence verdicts (Single-Contract Mode).
-- Subjects want higher Bench scores.
-- Both pressures push teams to verify their source on Sourcify.
-- Unverified upgrades become public `SIREN`. Unverified subject contracts depress the Bench score.
-- The product makes verification the path of least resistance.
+| Agent | Seniority | Relevance | Confidence | Reviewer outcome |
+|---|---:|---:|---|---|
+| Atlas | High | High | High | Fast-track |
+| Nova | Medium | High | Medium | Emerging review |
+| Mirage | Low | Medium | Low | Ask for evidence |
 
-## Secondary: ENS
+### Umia Judge Line
 
-ENS is the universal subject and contract registry. Both modes anchor identity to ENS records.
+```text
+Umia funds agentic ventures. Upgrade Siren Bench tells Umia which agents have proof, not just promises.
+```
 
-### Track choice
+### What We Must Show for Umia
 
-| Track | Status | Why |
+Required:
+
+- three-agent comparison,
+- one detailed agent report,
+- source breakdown,
+- claim discounting,
+- reviewer outcome,
+- improvement recommendations.
+
+Nice-to-have:
+
+- project mode preview,
+- API-shaped JSON output,
+- threshold settings,
+- manual review queue mock.
+
+## Sourcify Fit
+
+### Why Sourcify Is Core
+
+Sourcify is the verified-code spine of the product.
+
+For Agent Bench, Sourcify contributes:
+
+- verified contract count,
+- exact match ratio,
+- source availability,
+- ABI extraction,
+- storage layout,
+- proxy/implementation evidence,
+- storage hygiene,
+- risky selector detection,
+- contract risk drilldown.
+
+For Contract Risk, Sourcify is the main evidence layer behind `SAFE`, `REVIEW`, and `SIREN`.
+
+### Sourcify Demo Moment
+
+Open an agent portfolio contract:
+
+```text
+Agent report -> Sourcify card -> contract row -> /r/[name]
+```
+
+Show:
+
+- current implementation,
+- previous implementation,
+- verification status,
+- source links,
+- storage diff,
+- ABI/risky selector diff.
+
+This proves Sourcify is not decorative. It changes the score and the risk report.
+
+### Sourcify Judge Line
+
+```text
+Upgrade Siren turns Sourcify verification data into investor-readable agent due diligence and contract-level upgrade risk.
+```
+
+### Avoid Overclaim
+
+Do not say:
+
+```text
+We write directly into the Sourcify dataset.
+```
+
+Correct wording:
+
+```text
+We consume Sourcify deeply, link every score to Sourcify evidence, and can request similarity verification for unverified contracts when that flow is enabled.
+```
+
+## ENS Fit
+
+### Why ENS Is Core
+
+ENS is the identity spine.
+
+The product starts with a name:
+
+```text
+atlas.demo.upgradesiren.eth
+```
+
+From that name the product discovers:
+
+- subject kind,
+- portfolio manifest,
+- operator,
+- endpoints,
+- portfolio contracts,
+- GitHub claims,
+- report context,
+- signed evidence.
+
+Without ENS, the product becomes a generic scanner with a URL input. With ENS, it becomes a public identity report.
+
+### ENS Records in the Final Product
+
+Agent Bench:
+
+```text
+agent-bench:bench_manifest
+agent-context
+agent-endpoint[web]
+```
+
+Contract Risk:
+
+```text
+upgrade-siren:chain_id
+upgrade-siren:proxy
+upgrade-siren:owner
+upgrade-siren:schema
+upgrade-siren:upgrade_manifest
+```
+
+Future:
+
+```text
+agent-endpoint[mcp]
+```
+
+MCP is future work, not required for the final hackathon demo.
+
+### ENS Demo Moment
+
+The user enters an ENS name. The report does not ask for a pasted JSON blob. It resolves identity and evidence pointers live.
+
+### ENS Judge Line
+
+```text
+ENS becomes the public registry for agent due-diligence reports: one name, one manifest, many evidence sources.
+```
+
+## Future Society Fit
+
+Upgrade Siren Bench is public-good transparency infrastructure.
+
+It helps:
+
+- users avoid trusting unverifiable agents,
+- launch platforms resist slop,
+- DAOs evaluate agent proposals,
+- builders understand how to improve evidence quality,
+- public-good agents prove legitimacy without private gatekeepers.
+
+The product is anti-extractive because:
+
+- scores are explainable,
+- formulas are public,
+- missing evidence is visible,
+- operators can improve their score by publishing proof,
+- no token is required,
+- no private rating committee is required.
+
+### Future Society Judge Line
+
+```text
+Agent markets need proof infrastructure before they become extractive. Upgrade Siren Bench makes public evidence legible.
+```
+
+## Sponsor Submission Options
+
+| Option | Tracks | Why |
 |---|---|---|
-| **AI Agents ($2K)** | Primary target | Bench Mode treats `agent-bench:bench_manifest` as the canonical agent registry, with subname support for delegated portfolios |
-| **Most Creative ($2K)** | Fallback | If the AI Agents framing does not land, the contract-map shape (`upgrade-siren:upgrade_manifest`) remains the Most Creative pitch |
+| A | Umia + Sourcify + Future Society | Strongest business story: agent due diligence plus verified code |
+| B | Umia + ENS + Future Society | Strongest agent identity story |
+| C | Sourcify + ENS + Future Society | Strongest infrastructure story, weaker business upside |
 
-### What the demo shows
+Recommended final target if Agent Bench ships:
 
-| Surface | ENS usage |
-|---|---|
-| Single-Contract identity | `upgrade-siren:proxy`, `upgrade-siren:owner`, `upgrade-siren:upgrade_manifest` resolved live |
-| Single-Contract version map | One atomic record holds previous-impl, current-impl, report URI, report hash, version, effective timestamp, and previous-manifest hash |
-| Bench identity | `agent-bench:bench_manifest` resolved live as the index of all subject sources |
-| Bench subject types | `kind` field accepts `ai-agent`, `human-team`, `project` |
-| Bench public-read | Subject without opt-in manifest still gets a partial Bench profile from `addr()` + Sourcify all-chains |
-| ENSIP-26 records | `agent-context`, `agent-endpoint[web]`, `agent-endpoint[mcp]` populated for demo names |
-| ENS-internal source | Bench reads registration date, subname count, text record count, last record update |
+```text
+Umia + Sourcify + Future Society
+```
 
-### Sponsor-native test
+ENS remains a core product argument even if not submitted as a sponsor track.
 
-> *If we replace ENS with anything else, does the product still function?*
+If ENS mentor feedback is very strong, use:
 
-**No.**
+```text
+Umia + ENS + Future Society
+```
 
-- The atomic manifest pattern depends on ENS text records as a single signed identity surface.
-- Subject registration is implicit in ENS — anyone with an ENS name can opt into Bench by publishing one record.
-- Public-read fallback queries ENS first; without ENS there is no front door.
-- AI Agents track shape (subnames as delegation surfaces, manifest as agent identity) cannot be expressed in any non-ENS namespace.
+## What The Pitch Must Not Become
 
-### Judge line
+Do not pitch as:
 
-> ENS becomes a readable upgrade map and a universal subject registry. Subnames carry agent identity. One atomic record carries the manifest. Live-resolved on every request.
+- generic AI scanner,
+- agent launchpad,
+- tokenization platform,
+- audit replacement,
+- black-box reputation score,
+- wallet warning widget only,
+- "we use five APIs" demo.
 
-### Sponsor requirements check
+Pitch as:
 
-| Requirement | Status |
-|---|---|
-| Integration is obvious and functional | Both modes use ENS as the only entry point |
-| No hardcoded values | All records resolved live |
-| Resolution/lookups run live | Cache TTL applies, but no static data |
-| No secrets in public text records | Schema explicitly excludes private state |
+```text
+A verifiable due-diligence report for agents and agentic ventures.
+```
 
-## Organizer: ETHPrague Future Society
+## Final Sponsor Checklist
 
-Public-good safety + transparency tooling.
+Before final submission, the team must answer:
 
-- Helps DAO voters (governance comment generator, deterministic verdicts).
-- Helps users (verdict appears within five seconds of a name lookup).
-- Helps anyone evaluating a subject before committing capital or trust.
-- Does not require private audit access.
-- Source code, score formula, weights, and trust-discount factor are public.
-- Honest-claims disclaimer is a structural UI element, not a footnote.
+- Can we show three agents compared?
+- Can we open one full report?
+- Can we show every score component?
+- Can we show Sourcify evidence changing the score?
+- Can we show ENS as the identity entry point?
+- Can we show unverified claims being discounted?
+- Can we explain why Umia would use this in one minute?
+- Can we say what is deterministic and what is not?
+- Can we avoid claiming prediction, intent, or investment advice?
 
-### Judge line
-
-> Two surfaces, one transparency primitive. Per-upgrade safety and per-subject reputation, both deterministic, both open source.
-
-## Optional: Umia Best Agentic Venture
-
-Pitched only if mentor feedback validates. The angle:
-
-> Bench API as a per-subject scoring surface for venture launch reviewers.
-
-If activated, the demo includes a 30-second Umia panel showing the Bench API consumed by a launch reviewer to gate a funding decision. Otherwise omitted entirely.
-
-### Why optional
-
-Umia is a $12K bounty but expects venture shape with revenue path and post-hackathon continuation. The Bench API is plausible as that shape, but adding it to the pitch dilutes the Sourcify and ENS sponsor-native test stories. We submit only if the trade-off is favorable after mentor sweeps.
-
-## Track Cap
-
-Hard cap: **2 sponsor tracks + 1 organizer track**. Umia is the only optional addition. We do not submit Swarm, SpaceComputer, or Apify in v1.
-
-## Honest Claims
-
-- Sourcify is core, not a logo.
-- ENS is identity and discovery, not a label.
-- Verdicts and scores are deterministic, not LLM-generated.
-- Mock paths are limited to Playwright fixtures, all tagged `mock: true`.
-- No claim that a high score predicts good intent — score measures verifiability and code-quality signals only.
+If the answer is no, the demo is not sponsor-ready.

@@ -1,103 +1,224 @@
 # Project Overview
 
-## What We Built
+## One-Sentence Product
 
-Upgrade Siren is a public verification surface for Ethereum. It ships with two front doors:
+Upgrade Siren Bench is a public due-diligence report for ENS-named agents: it turns their portfolio, contracts, GitHub activity, on-chain history, ENS identity, and public claims into seniority, relevance, and confidence scores with every scoring input visible.
 
-### Single-Contract Mode (`/r/[name]`)
+## What We Are Building First
 
-A public alarm for upgradeable Ethereum contracts. It helps DAO voters, delegates, wallets, explorers, and launch reviewers understand whether a named contract upgrade is transparent enough to trust.
+The first final product is **Agent Bench**.
 
-The product does not claim to audit contracts fully. It answers a narrower question:
+Agent Bench evaluates autonomous agents as economic and technical actors. An agent may run software, deploy contracts, maintain repositories, publish ENS records, hold a portfolio, or claim a track record. Upgrade Siren Bench asks one question:
 
-> Did this named protocol upgrade to code that is verified, expected, and not obviously dangerous?
+```text
+How much proof is behind this agent?
+```
 
-### Bench Mode (`/b/[name]`)
+The answer is not a single opaque rating. The answer is a report.
 
-A public benchmark for any ENS-named subject — AI agent, human team, or project. It helps anyone evaluating a subject before committing capital, attention, or trust.
+## Final Demo Target
 
-The product answers a single question:
+The end-state demo shows three agents:
 
-> How senior and how relevant is this subject, and how much of the claim is verifiable?
+| Agent | Archetype | Purpose in demo |
+|---|---|---|
+| **Atlas** | Verified senior agent | Shows what a high-confidence, high-seniority agent looks like |
+| **Nova** | Emerging relevant agent | Shows a promising agent with real but limited evidence |
+| **Mirage** | Claim-heavy low-evidence agent | Shows why unverified claims are discounted |
 
-## Why It Matters
+The demo starts with a comparison view and then opens one detailed report.
 
-Two trust assumptions sit underneath everyday Ethereum interactions:
+The intended audience reaction:
 
-### Upgradeable proxies
+```text
+This is not another scanner.
+This is a due-diligence report I could use before funding, integrating, or trusting an agent.
+```
 
-Upgradeable proxies preserve the same user-facing address while changing implementation code. That is powerful, but risky. Users often see the same protocol name and the same address while the trust assumption has changed. Single-Contract Mode makes that change visible.
+## Product Modes
 
-### Subject reputation claims
+### 1. Agent Bench
 
-An ENS-named entity may claim ownership of contracts, GitHub repos, prior deploys, audits, and partnerships. Verifying every claim by hand is impractical. Bench Mode pulls the public evidence behind those claims and folds it into one number, with verifiability rewarded structurally.
+Route:
 
-## Product Loop
+```text
+/b/[agent]
+```
 
-### Single-Contract Mode
+Input:
 
-1. Resolve ENS name and read stable `upgrade-siren:*` records and the atomic upgrade manifest.
-2. If records are absent, enter public-read fallback against the ENS address record.
-3. Read the proxy implementation slot from chain.
-4. Fetch Sourcify verification evidence for old and new implementations.
-5. Compare implementations: ABI risky-selector diff, storage-layout compatibility diff, dangerous-pattern detection.
-6. Verify the Siren Report hash and EIP-712 signature against `upgrade-siren:owner` when in signed-manifest mode.
-7. Produce `SAFE`, `REVIEW`, or `SIREN`.
-8. Generate a public report and governance-ready comment.
+- ENS name of an agent.
+- Optional `agent-bench:bench_manifest` ENS text record.
+- Public fallback data if no manifest exists.
 
-### Bench Mode
+Output:
 
-1. Resolve ENS name and read the atomic `agent-bench:bench_manifest` record.
-2. If the manifest is absent, infer a partial manifest from public sources (`addr()` + Sourcify cross-chain lookup).
-3. Fan out four parallel source fetchers:
-   - Sourcify: per-contract evidence + storage-layout hygiene aggregator across implementation history.
-   - GitHub: top-20 repos, workflow runs, contents probes, issues, releases.
-   - On-chain: first tx, total tx, recent 90-day tx, contracts deployed.
-   - ENS-internal: registration date, subname count, text record count, last update.
-4. Apply the trust-discount rule: unverified-source signals are multiplied by `0.6` before aggregation.
-5. Compute the seniority axis (six components) and the relevance axis (four components).
-6. Produce a 0–100 score, a tier (`S`/`A`/`B`/`C`/`D`/`U`), and a full breakdown.
-7. Render the score banner, the four-tile source grid, and the per-source drawer with raw evidence.
+- Score banner.
+- Seniority, relevance, confidence.
+- Source grid.
+- Portfolio section.
+- Evidence drawers.
+- Attribute-level scoring breakdown.
+- Improvement recommendations.
+- Exportable due-diligence summary.
 
-## Universal Subject Scope
+This is the main product surface for the final agent application.
 
-Bench Mode treats four subject kinds (`kind` field in manifest):
+### 2. Contract Risk
 
-- `ai-agent` — autonomous on-chain agents
-- `human-team` — developer teams or individual maintainers
-- `project` — protocols, DAOs, libraries
-- *(implicit fourth)* public-read mode for any ENS without an opt-in manifest
+Route:
 
-The score formula does not branch on `kind` in v1. The label is used only for UI and pitch framing.
+```text
+/r/[name]
+```
 
-## Non-Goals
+Input:
 
-- Not a generic scanner.
-- Not an AI auditor (verdicts and scores are deterministic, not LLM-generated).
-- Not a token launchpad.
-- Not a marketplace.
-- Not an ENS profile page.
-- Not a replacement for audits.
-- Not a claim that verified source means safe code.
-- Not a claim that a high Bench score predicts good intent.
+- ENS name or contract address.
+- Optional `upgrade-siren:*` ENS records.
+- EIP-1967 proxy state.
+- Sourcify verification evidence.
 
-## Five-Second Moments
+Output:
 
-### Single-Contract
+- `SAFE`, `REVIEW`, or `SIREN`.
+- Verified/unverified implementation evidence.
+- ABI diff.
+- Storage-layout diff.
+- Source diff when available.
+- Signed Siren Report.
 
-A protocol name resolves through ENS, the proxy implementation has changed, and the screen turns from green to red:
+Contract Risk is both a standalone product and one source inside Agent Bench.
 
-> No source, no upgrade.
+### 3. Project Bench
 
-### Bench
+Route:
 
-An ENS name resolves through ENS, four source tiles render in parallel, the score banner shows `67 / 100 — Tier B — Seniority 71 · Relevance 63`, the GitHub tile carries an unverified badge:
+```text
+/b/[project]
+```
 
-> No data, no score. Verifiability is rewarded.
+Project Bench comes after Agent Bench is final. It evaluates projects, teams, and ventures for Umia-style launch screening. It reuses the same engines but changes relevance weights and report copy.
 
-## Success Criteria
+Project Bench is not a separate product brand. It is the same report system applied to a different subject type.
 
-A judge should understand in under 10 seconds:
+## Subject Types
 
-- **Single-Contract:** *"The same protocol name now points to changed code, and Upgrade Siren can prove whether that code is verified, expected, and operator-signed."*
-- **Bench:** *"This ENS represents a subject. Sourcify, GitHub, on-chain, and ENS-internal evidence is pulled live, weighted, and discounted for unverified claims. One number out, full breakdown visible."*
+| Subject kind | Description | First-class in final demo? |
+|---|---|---|
+| `ai-agent` | Autonomous or semi-autonomous agent with public portfolio and evidence | Yes |
+| `human-team` | Team or collective operating repos, contracts, and public profiles | Later |
+| `project` | Venture, protocol, or product seeking funding or distribution | Later for Umia |
+
+Public-read is not a subject kind. Public-read is a confidence mode used when the subject has no opt-in manifest.
+
+## Core Thesis
+
+Agent markets will be full of unverifiable claims.
+
+Every agent will say it can trade, research, audit, build, route, monitor, or optimize. The hard part is not collecting claims. The hard part is separating:
+
+- proven history from marketing text,
+- verified code from screenshots,
+- live usage from demo theatre,
+- strong relevance from generic activity,
+- transparent operators from unverifiable identities.
+
+Upgrade Siren Bench makes that separation visible.
+
+## Why ENS Matters
+
+ENS gives each agent a stable public identity.
+
+The ENS name is the entry point. It can point to:
+
+- agent kind,
+- portfolio manifest,
+- claimed repositories,
+- contract addresses,
+- endpoints,
+- owner/operator address,
+- signed evidence manifests,
+- context metadata.
+
+Without ENS, the product becomes a generic URL-based scanner. With ENS, the report is attached to a portable identity.
+
+## Why Sourcify Matters
+
+Sourcify provides the strongest verified-code source.
+
+For any contract in an agent's portfolio, Sourcify can provide:
+
+- verification status,
+- source files,
+- compiler metadata,
+- ABI,
+- function and event signatures,
+- storage layout,
+- proxy resolution,
+- implementation history where available.
+
+Sourcify evidence is never treated as a logo. It directly affects seniority, risk, confidence, and the contract drilldown.
+
+## Why GitHub Matters
+
+GitHub gives engineering evidence, but it is not trusted by default.
+
+The report reads:
+
+- repositories,
+- commit recency,
+- releases,
+- CI status,
+- test presence,
+- issue hygiene,
+- license and security files,
+- dependency maintenance.
+
+Unless the GitHub identity is verified or cross-signed, GitHub claims receive a trust discount.
+
+## Why On-Chain History Matters
+
+On-chain activity proves that the subject exists beyond a web page.
+
+The report reads:
+
+- first seen timestamp,
+- contract deployments,
+- transaction history,
+- recent activity,
+- portfolio addresses,
+- usage continuity,
+- network spread.
+
+On-chain history is not automatically good. It becomes seniority only when it is relevant, consistent, and connected to the subject identity.
+
+## Why Confidence Is Separate
+
+The product must not confuse "looks good" with "verified".
+
+An agent can have:
+
+- high seniority but low relevance,
+- high relevance but low seniority,
+- strong claims but low confidence,
+- verified contracts but weak GitHub hygiene,
+- active GitHub but no on-chain footprint.
+
+This is why the report exposes three headline dimensions instead of one magic score:
+
+```text
+Seniority   Relevance   Confidence
+```
+
+## Final Report Promise
+
+The final report should be readable by:
+
+- a judge in 60 seconds,
+- a technical mentor in 5 minutes,
+- a launch platform reviewer in 10 minutes,
+- an agent operator trying to improve their score,
+- an investor deciding whether a project deserves manual review.
+
+The report must never require private data, hidden scoring logic, or trust in the operator's marketing claims.

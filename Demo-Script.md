@@ -1,121 +1,298 @@
 # Demo Script
 
-The five-minute booth demo runs the Single-Contract flow first (3 minutes) and the Bench flow second (90 seconds), with 30 seconds for the sponsor close. Both flows share the same engine and brand tokens.
+## Demo Goal
 
-## Single-Contract Flow (3 minutes)
+The demo must prove that Upgrade Siren Bench is not a dashboard and not a generic scanner.
 
-### Core moment
-
-Input:
+It is a due-diligence report:
 
 ```text
-vault.demo.upgradesiren.eth
+Three agents make claims.
+The product checks proof.
+The report explains the score.
 ```
 
-Output:
+## Demo Structure
+
+Total target: 5 minutes.
+
+| Segment | Time | Purpose |
+|---|---:|---|
+| Opening | 20s | State the agent-market problem |
+| Three-agent comparison | 70s | Show the wow moment |
+| Full agent report | 150s | Show the report page in detail |
+| Contract Risk drilldown | 60s | Show Sourcify-backed technical depth |
+| Umia reviewer framing | 40s | Show business value |
+| Close | 20s | Repeat the thesis |
+
+## Opening
+
+Line:
 
 ```text
-SIREN
-Current implementation is unverified on Sourcify and does not match the ENS upgrade manifest.
+Agent markets will be full of promises. Upgrade Siren Bench shows proof.
+```
+
+Visual:
+
+- Three agent cards appear.
+- They all claim useful capabilities.
+- Their scores differ sharply.
+
+## Segment 1: Three-Agent Comparison
+
+Route:
+
+```text
+/compare?names=atlas.demo.upgradesiren.eth,nova.demo.upgradesiren.eth,mirage.demo.upgradesiren.eth
+```
+
+### Agent Cards
+
+| Agent | Headline | Seniority | Relevance | Confidence | Story |
+|---|---:|---:|---:|---|---|
+| Atlas | 82 | 86 | 78 | High | Verified, mature, relevant |
+| Nova | 64 | 48 | 81 | Medium | Promising, relevant, not yet senior |
+| Mirage | 37 | 42 | 67 | Low | Strong claims, weak proof |
+
+The exact numbers can change, but the narrative must not:
+
+- Atlas wins because it has verified evidence.
+- Nova is promising but less proven.
+- Mirage is discounted because claims are not backed.
+
+Voiceover:
+
+```text
+All three agents say they are useful. The difference is proof. Atlas has verified contracts, real GitHub activity, and on-chain history. Nova is relevant but early. Mirage has claims, but the report discounts them.
+```
+
+Required visual elements:
+
+- score cards,
+- source coverage strip,
+- top strengths,
+- top risks,
+- confidence badge,
+- "Open report" button.
+
+## Segment 2: Full Agent Report
+
+Route:
+
+```text
+/b/atlas.demo.upgradesiren.eth
+```
+
+### Above the Fold
+
+Show:
+
+- ENS name,
+- display name,
+- subject kind `ai-agent`,
+- headline score,
+- seniority,
+- relevance,
+- confidence,
+- tier,
+- last updated,
+- source coverage,
+- export/share button.
+
+Voiceover:
+
+```text
+This is the report page. The headline score is not the product. The product is the evidence behind it.
+```
+
+### Source Grid
+
+Open each source quickly:
+
+| Source | What to show |
+|---|---|
+| Sourcify | verified contracts, storage hygiene, one contract risk row |
+| GitHub | repos, CI, tests, releases, trust discount if unverified |
+| On-chain | first seen, recent activity, deployments |
+| ENS | manifest, owner/operator, context records |
+| Portfolio claims | verified vs discounted claims |
+
+Voiceover:
+
+```text
+Each source contributes points. Each source also has a trust level. GitHub claims do not count fully unless they are verified or signed.
+```
+
+### Score Breakdown
+
+Open the breakdown table.
+
+Point at one row:
+
+```text
+exactMatchRatio
+raw value: 5 out of 6 contracts
+normalized: 0.83
+weight: 10
+trust: 1.0
+contribution: 8.3 points
+source: Sourcify
 ```
 
 Line:
 
-> Same protocol name, same proxy, different code. **No source, no upgrade.**
-
-### Beats
-
-| Time | Action | Voiceover |
-|---|---|---|
-| 0:00 | Type `vault.demo.upgradesiren.eth` | "Upgradeable contracts can change underneath users while the address and brand stay the same. Upgrade Siren makes that moment public." |
-| 0:20 | Show live ENS records: stable `upgrade-siren:*` and the atomic `upgrade-siren:upgrade_manifest` | "ENS is not cosmetic. Stable proxy and owner records. One atomic manifest. ENSIP-26 discovery." |
-| 0:45 | Progressive checklist: `ENS`, `chain`, `Sourcify`, `diff`, `signature`. Show proxy address, manifest-declared previous impl, current impl from EIP-1967 slot, manifest-declared current impl. | "Live records, live chain reads. Manifest current implementation against the live slot — match or mismatch." |
-| 1:10 | Open evidence drawer | "Previous implementation verified, current implementation verified or unverified. Report hash matches fetched bytes. EIP-712 signature recovers to `upgrade-siren:owner`. ABI diff. Storage-layout result. Sourcify links." |
-| 1:45 | Run three prepared scenarios: Safe upgrade → `SAFE`. Dangerous upgrade → `SIREN`. Unverified upgrade → `SIREN`. | "Three scenarios. Verified safe upgrade. Verified dangerous upgrade with `sweep()` and incompatible storage. Unverified implementation." |
-| 2:10 | Run live public-read scenario against an existing mainnet protocol without `upgrade-siren:*` records | "Protocols that have not opted in still get a verdict. Public-read mode. Lower confidence. Never `SAFE`." |
-| 2:20 | Click "Copy governance comment", show short / forum / vote-reason format switcher | "Delegates can paste a one-paragraph reason directly into Snapshot or Discourse. Evidence link inside." |
-| 2:45 | Sponsor close (Single-Contract) | "Sourcify is the evidence. ENS is the contract identity surface." |
-
-### Required scenarios
-
-| Scenario | Verdict |
-|---|---|
-| Verified safe upgrade | `SAFE` |
-| Verified dangerous upgrade (`sweep` + incompatible storage) | `SIREN` |
-| Unverified or mismatched upgrade | `SIREN` |
-| Live public-read protocol | `REVIEW` or `SIREN`; never `SAFE` |
-
-## Bench Flow (90 seconds)
-
-### Core moment
-
-Input:
-
 ```text
-upgradesiren.eth
+Every point in the score has a source, a weight, and a trust multiplier.
 ```
 
-Output (real values vary per fetch):
+### Claim Discount
+
+Open Mirage or an Atlas GitHub row with unverified GitHub ownership.
+
+Show:
 
 ```text
-67 / 100 — Tier B
-Seniority 71 · Relevance 63
-Verified ⓘ Sourcify · Onchain · ENS    Unverified ⓘ GitHub
-"Score measures verifiability and code-quality signals. It does not predict intent."
+raw signal looks good
+trust multiplier: 0.6
+final contribution reduced
 ```
 
 Line:
 
-> Same product, second front door. Any ENS name. **No data, no score.**
+```text
+The product does not ban claims. It discounts claims until they are proven.
+```
 
-### Beats
+## Segment 3: Contract Risk Drilldown
 
-| Time | Action | Voiceover |
-|---|---|---|
-| 0:00 | Type a real existing ENS name (Daniel chooses on-site from a hackathon team's agent or a well-known agent ENS) | "Same engine, second front door. Any ENS." |
-| 0:10 | Score banner renders | "One number. Seniority. Relevance. Disclaimer right there: it measures verifiability, not intent." |
-| 0:20 | Source grid renders four tiles. GitHub tile shows `unverified` badge. | "Four sources. GitHub is unverified — values count for sixty percent until cross-signed. Sourcify, on-chain, ENS — all verified." |
-| 0:35 | Click Sourcify tile → drawer → upgrade history timeline → row highlights `slot 5: uint256 → address` red | "Sourcify drawer: every contract, every upgrade. Slot five changed type — storage collision. Score reflects it." |
-| 0:55 | Back to grid → click GitHub tile → repo grid → green CI badge on featured repo | "GitHub drawer: top twenty repos. CI pass rate. Test presence. Bug hygiene. Releases. All from public API." |
-| 1:10 | Click on-chain tile → first tx 2018, recent 90d tx 412 | "On-chain: first transaction. Total volume. Recent activity." |
-| 1:20 | (If P1 shipped) Click "Submit similarity" on unverified Sourcify entry → score climbs | "The unverified contract is structurally similar to a known one. Sourcify auto-verifies. Score climbs without any on-chain action." |
-| 1:30 | Final sponsor close | "Sourcify: the only verified seniority source, plus storage-layout history. ENS: universal subject registry. Future Society: public-good transparency, not just for upgrades." |
+From the Atlas portfolio, click one contract.
 
-### Required scenarios
+Route:
 
-| Scenario | Expected output |
+```text
+/r/[contract-name]
+```
+
+Show:
+
+- proxy,
+- previous implementation,
+- current implementation,
+- Sourcify verification status,
+- ABI diff,
+- storage diff,
+- source links,
+- verdict.
+
+Voiceover:
+
+```text
+The Sourcify card is not just a badge. It opens the contract-level evidence. If an agent claims to operate production contracts, we can inspect the upgrade risk.
+```
+
+Required contract cases:
+
+| Case | Purpose |
 |---|---|
-| Subject with `agent-bench:bench_manifest` and verified Sourcify | High Bench score (B–A tier) with breakdown showing each component |
-| Subject without manifest (public-read fallback) | Partial Bench score with `confidence: public-read` badge, tier ceiling A |
-| Subject with one storage-collision in upgrade history | Score impacted; Sourcify drawer shows the collision row red |
-| (P1) Subject with one unverified Sourcify entry, then similarity-submitted | Score lifts visibly after Sourcify confirms |
+| Safe verified upgrade | Shows normal green path |
+| Dangerous verified upgrade | Shows storage/risky-selector detection |
+| Unverified implementation | Shows "no source, no upgrade" |
 
-## Sponsor Close (30 seconds)
+Line:
 
-> *"Two surfaces. One engine. For Sourcify, the data is the core — queried in parallel, written back via similarity. For ENS, names are the universal registry — atomic manifests, subnames, live-resolved every request. For ETHPrague Future Society, this is public-good transparency for users, voters, agents, and teams."*
+```text
+No source, no upgrade.
+```
 
-If pitching Umia (optional), append:
+## Segment 4: Umia Reviewer Framing
 
-> *"Same Bench API powers a venture launch reviewer's screening pipeline. Per-subject due diligence. Continuous monitoring. Signed reports."*
+Return to the comparison view.
 
-## Booth Logistics
+Show reviewer outcomes:
 
-- Hotspot ready in case Wi-Fi fails.
-- Recorded demo on disk with clearly labeled `recorded: true` overlay if shown.
-- Pre-warmed cache for all four demo subjects (Single-Contract three + Bench three).
-- Hardware: laptop + external monitor for visibility.
-- Daniel chooses the on-site Bench subject ENS once Wi-Fi reliability is known. Fallback: a recorded run.
+| Agent | Reviewer action |
+|---|---|
+| Atlas | Fast-track |
+| Nova | Emerging review |
+| Mirage | Evidence required |
 
-## Five-Second Moments (judging tie-break)
+Voiceover:
 
-### Single-Contract
+```text
+For Umia, this becomes a screening layer. It does not replace human review. It tells reviewers where the proof is, where it is missing, and which agents deserve time first.
+```
 
-A protocol name resolves through ENS, the proxy implementation has changed, the screen turns from green to red:
+Show export:
 
-> No source, no upgrade.
+- copy report link,
+- export JSON,
+- reviewer summary.
 
-### Bench
+## Closing
 
-An ENS name resolves through ENS, four source tiles render in parallel, the score banner reads `Tier B — Seniority 71 · Relevance 63`, the GitHub tile carries an unverified badge:
+Final line:
 
-> No data, no score. Verifiability is rewarded.
+```text
+Umia funds agentic ventures. Upgrade Siren Bench shows which agents have proof, not just promises.
+```
+
+Optional infrastructure close:
+
+```text
+ENS gives the agent a name. Sourcify gives the code evidence. Upgrade Siren turns both into a report humans can use.
+```
+
+## Required Demo UX
+
+The final demo must include:
+
+- three-agent comparison,
+- one full `/b/[agent]` report,
+- five source cards,
+- attribute-level score breakdown,
+- visible trust discount,
+- at least one contract risk drilldown,
+- one `SAFE` or `REVIEW` contract case,
+- one `SIREN` contract case,
+- Umia reviewer outcome,
+- no unlabeled mock data.
+
+## Fallback Demo
+
+If live APIs fail:
+
+- use cached evidence,
+- show `cacheState: stale`,
+- show `mock: true` for any synthetic data,
+- keep the report layout identical,
+- do not pretend the data is live.
+
+The fallback is acceptable only if labels are visible.
+
+## Demo Anti-Patterns
+
+Do not:
+
+- spend the first minute explaining architecture,
+- show only one agent,
+- show a score without breakdown,
+- hide trust discounts,
+- claim the product predicts intent,
+- pitch it as an audit replacement,
+- pitch it as a token launchpad,
+- let the Sourcify section look like a logo integration,
+- let the ENS section look like a name lookup only.
+
+## Short Version
+
+If time is tight:
+
+1. Three-agent comparison.
+2. Open Atlas report.
+3. Show score breakdown row.
+4. Show Mirage discount.
+5. Open Sourcify contract drilldown.
+6. Close with Umia reviewer line.
+
+This preserves the core story.

@@ -1,105 +1,256 @@
 # Business Architecture
 
-## Business Category
+## Business Definition
 
-Upgrade Siren is public verification infrastructure for Ethereum:
+Upgrade Siren Bench is due-diligence infrastructure for agentic markets.
 
-- **Single-Contract Mode** — contract-risk intelligence for upgradeable systems.
-- **Bench Mode** — universal subject reputation for any ENS-named entity.
+The product helps reviewers, launch platforms, funders, wallets, and users answer:
 
-Both surfaces serve as a transparency primitive: deterministic verdicts and scores derived from public evidence, with verifiability structurally rewarded over self-reporting.
+```text
+Is this agent backed by verifiable evidence, or just claims?
+```
 
-## Buyer Logic
+It does not fund agents. It does not tokenize agents. It does not replace a venture platform. It gives platforms a proof layer before they decide what to fund, list, integrate, or review manually.
 
-| Buyer | Single-Contract Mode | Bench Mode |
-|---|---|---|
-| **DAO** | Avoid approving dangerous upgrades; embed verdict in delegate dashboards | Screen delegate candidates and proposers by Bench score |
-| **Delegate** | Get fast evidence before voting | Public Bench score becomes a credibility signal |
-| **Wallet** | Warn users before interaction with newly upgraded contract | Show subject Bench score before signing transactions to that subject's contracts |
-| **Explorer** | Add plain-language upgrade risk badge | Add Bench score badge to ENS profile pages |
-| **Launch platform / Umia** | Screen ventures before funding | Per-subject scoring API for venture pipeline |
-| **Fund** | Monitor portfolio contract risk | Score sourcing target subjects before allocation |
-| **Hackathon judge** | Per-team upgrade audits | Per-team Bench score in real time |
-| **Recruiter / talent platform** | n/a | Bench score for hiring pipeline of on-chain devs |
+## Core Customer Problem
+
+Agentic venture platforms will see a flood of agents with similar claims:
+
+- "I can generate yield."
+- "I can audit contracts."
+- "I can find grants."
+- "I can monitor governance."
+- "I have production usage."
+- "I have strong code."
+- "I am safe to integrate."
+
+Most of those claims will be cheap to write and expensive to verify.
+
+Upgrade Siren Bench makes verification cheaper by turning public evidence into a structured report.
+
+## Primary Buyer: Umia-Style Launch Platform
+
+Umia's core business logic is agentic venture formation and funding. A launch platform needs to know which agents deserve attention.
+
+Upgrade Siren Bench gives Umia:
+
+- pre-screening before a venture is listed,
+- score-based routing to manual review,
+- proof of technical maturity,
+- evidence of relevance to the venture category,
+- public report links for reviewers,
+- continuous monitoring after launch.
+
+The product complements Umia. It does not replace Umia's marketplace, funding mechanics, investor logic, or venture issuance.
+
+## Umia Workflow
+
+### Step 1: Agent Applies
+
+The agent or operator submits:
+
+- ENS name,
+- GitHub org/repositories,
+- portfolio contracts,
+- public claims,
+- category,
+- target market,
+- optional signed manifest.
+
+### Step 2: Upgrade Siren Bench Fetches Evidence
+
+The engine reads:
+
+- ENS records,
+- Sourcify contract data,
+- GitHub engineering signals,
+- on-chain history,
+- portfolio claims,
+- signatures and trust bindings.
+
+### Step 3: Report Is Produced
+
+The Umia reviewer sees:
+
+- headline score,
+- seniority,
+- relevance,
+- confidence,
+- source breakdown,
+- red flags,
+- missing evidence,
+- improvement recommendations.
+
+### Step 4: Platform Routes the Agent
+
+Possible routes:
+
+| Score state | Platform action |
+|---|---|
+| High seniority, high relevance, high confidence | Fast-track to deeper review |
+| High relevance, medium seniority | Emerging agent queue |
+| High claims, low confidence | Ask for evidence before review |
+| Low relevance | Reject or redirect |
+| Contract `SIREN` | Security/manual audit required |
+
+### Step 5: Continuous Monitoring
+
+After launch, the same report can detect:
+
+- new unverified contracts,
+- broken GitHub activity,
+- stale endpoints,
+- score drops,
+- risky upgrades,
+- changed ENS records,
+- new claims without evidence.
 
 ## Product Packaging
 
-### Free tier (current)
+### Public Product
 
-- Public lookup at `/r/[name]` and `/b/[name]`.
-- Public-read fallback for any ENS without opt-in records.
-- Verdict + report link (Single-Contract).
-- Bench score + breakdown drawer (Bench).
-- Governance comment generator (Single-Contract).
-- Signature status display.
-- Source code, formula, and weights are open source.
+Free:
 
-### Paid (post-hackathon roadmap)
+- public `/b/[agent]` report,
+- public `/r/[name]` contract risk report,
+- visible score breakdown,
+- shareable report link,
+- public-read mode.
 
-- **Watchlists** — subscribe to alerts when an upgrade fires or a Bench score crosses a threshold.
-- **Operator report-signing workflow** — protocol teams self-sign Siren Reports for higher-confidence verdicts.
-- **API** — programmatic Bench score access for protocols, wallets, and explorers.
-- **Cross-sign verification** — flip GitHub claims from `unverified` to `verified` via signed gist + ENS owner cross-recovery.
-- **Wallet/explorer SDK** — drop-in component to embed verdict and score into existing UIs.
-- **Venture due-diligence monitoring** — continuous monitoring with signed report production.
+This builds trust and makes the formula inspectable.
 
-## Adoption Path
+### Platform Product
 
-```text
-Today (post-hackathon):
-  any ENS works in public-read mode
-  protocols opt in by publishing upgrade-siren:* records
-  agents/teams opt in by publishing agent-bench:bench_manifest
+Paid/API:
 
-Phase 1:
-  wallets and explorers display verdict/score badges
-  delegates publish their Bench score on profile pages
-  hackathon platforms integrate per-team Bench
+- bulk agent scoring,
+- reviewer dashboard,
+- private review notes,
+- thresholds and routing rules,
+- continuous monitoring,
+- webhook alerts,
+- report exports,
+- custom relevance contexts.
 
-Phase 2:
-  venture launch platforms (Umia and similar) consume the API
-  ENS subname registries auto-populate bench manifests
-  cross-sign verification raises GitHub trust factor
+### Operator Product
 
-Phase 3:
-  ERC-8004 alignment: Bench score schema becomes interoperable with the
-    emerging on-chain reputation standard
-  optional on-chain Bench attestation registry
-```
+Paid or partner:
 
-## Umia Fit
+- score improvement checklist,
+- GitHub cross-sign workflow,
+- signed manifest workflow,
+- portfolio claim editor,
+- evidence completeness tracker.
 
-If pitched with Umia, the surface is the Bench API:
+## Business Model
 
-1. Umia ingests subject Bench scores during launch screening.
-2. Subjects below a threshold are routed to manual review.
-3. Continuous Bench monitoring fires alerts on score drops post-launch.
-4. The Sourcify drawer's per-contract verdict becomes the launch-platform's contract-risk view (reuses Single-Contract Mode under the hood).
-
-This complements Umia. It does not replace Umia's funding or venture mechanics.
-
-## Why Verifiability Compounds
-
-The trust-discount mechanic creates an adoption flywheel:
-
-1. A subject can opt out of cross-sign verification and still publish a manifest. Their Bench score is capped at roughly 70% of the seniority axis.
-2. A subject who cross-signs their GitHub ownership lifts the cap. Their score climbs.
-3. Wallets and platforms learn to favor subjects with verified sources.
-4. Subjects respond by cross-signing — and by publishing more evidence sources to grow their score legitimately.
-5. Attempts to game the system through unverified claims hit the discount ceiling.
-
-Verifiability becomes the path of least resistance to a higher score.
-
-## Open Source Posture
-
-The product is MIT-licensed. The score formula, weights, and trust-discount factor are public and inspectable. Score breakdown is rendered to every user, not hidden behind a tooltip. This is the structural defense against accusations that the product is a vibes-rating.
-
-## Post-Hackathon Continuation
-
-The repository is maintained as a public good. Continuation is funded primarily through:
-
-- Future ETH ecosystem grants.
-- Optional partner integrations (wallet/explorer SDK).
-- Venture launch platform partnerships (Umia-style API).
+| Revenue line | Description |
+|---|---|
+| Platform API | Umia-style platforms pay for programmatic scores and monitoring |
+| Reviewer dashboard | Teams pay for workflow, queues, thresholds, exports |
+| Wallet/explorer embeds | Partners pay for embedded trust badges and report links |
+| Monitoring | Continuous alerting on score changes and risky upgrades |
+| Grants | Public-good transparency funding from ecosystem grants |
 
 Token issuance is not part of the roadmap.
+
+## Why This Can Be Sold
+
+The buyer is not paying for "AI analysis". The buyer is paying for reduced diligence cost.
+
+Before Upgrade Siren Bench:
+
+```text
+Reviewer manually opens ENS, GitHub, Sourcify, explorer, docs, claims, contracts.
+Reviewer tries to remember what matters.
+Reviewer writes subjective notes.
+```
+
+After Upgrade Siren Bench:
+
+```text
+Reviewer opens one report.
+Every source is normalized.
+Every score has evidence.
+Every missing proof is visible.
+Manual review starts from facts.
+```
+
+## Buyer Personas
+
+| Persona | Need | Product value |
+|---|---|---|
+| Umia reviewer | Decide which agents deserve review | Fast triage and evidence summary |
+| Investor | Avoid backing fake or weak agents | Confidence and source breakdown |
+| Agent operator | Improve trustworthiness | Clear improvement checklist |
+| DAO delegate | Evaluate agent-related proposal | Public report and contract risk |
+| Wallet/explorer | Show trust context to users | Badge and embed API |
+| Hackathon judge | Compare agent projects quickly | Three-agent comparison and drilldowns |
+
+## Positioning
+
+Primary line:
+
+```text
+Proof, not promises, for agentic ventures.
+```
+
+Long line:
+
+```text
+Upgrade Siren Bench gives every ENS-named agent a public due-diligence report: seniority, relevance, confidence, and every evidence source behind the score.
+```
+
+Umia line:
+
+```text
+Umia funds agentic ventures. Upgrade Siren Bench tells Umia which agents have proof.
+```
+
+## What We Must Not Claim
+
+Do not claim:
+
+- high score means the agent is honest,
+- high score means the agent will make money,
+- low score means the agent is malicious,
+- the product replaces human review,
+- the product predicts future performance,
+- the product is legal, financial, or investment advice.
+
+Correct claim:
+
+```text
+The product measures public evidence quality, technical maturity, relevance, and verifiability.
+```
+
+## Expansion Path
+
+### Phase 1: Agent Bench
+
+Three-agent demo and one detailed report.
+
+### Phase 2: Umia Project Bench
+
+Same engine applied to projects and ventures:
+
+- team maturity,
+- contract maturity,
+- GitHub maturity,
+- market/category relevance,
+- launch readiness,
+- evidence confidence.
+
+### Phase 3: Monitoring
+
+Continuous score changes:
+
+- new risky upgrade,
+- GitHub inactivity,
+- new unverified contract,
+- missing evidence,
+- ENS owner changes.
+
+### Phase 4: Ecosystem Embeds
+
+Wallets, explorers, launch platforms, and DAO tools display score badges and report links.

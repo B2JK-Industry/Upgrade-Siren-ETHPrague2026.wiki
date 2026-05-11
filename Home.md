@@ -1,5 +1,8 @@
 # Upgrade Siren Wiki
 
+
+> 🏆 **Won 1st place — Umia track + ENS Best ENS Integration for AI Agents** at ETHPrague 2026 (2026-05-10). See [Win Postmortem](Win-Postmortem) for what won, what made the difference, and the stack.
+
 This wiki is the internal final-product specification for the ETHPrague build.
 
 It describes what the product must look like at the end of the build, what the team should show in the demo, and how every visible score, attribute, and UX state should work. It is not a deployment changelog. Current implementation status lives in the repository README and `docs/13-backlog.md`.
